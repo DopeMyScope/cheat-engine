@@ -10,6 +10,7 @@ jobs:
       - name: Checkout Cheat Engine 7.0
         uses: actions/checkout@v4
         with:
+          repository: cheat-engine/cheat-engine
           ref: '7.0'
 
       - name: Install Lazarus 2.0.0
