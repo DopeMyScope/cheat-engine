@@ -1,0 +1,30 @@
+name: Build Cheat Engine 7.0
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout Cheat Engine 7.0
+        uses: actions/checkout@v4
+        with:
+          ref: '7.0'
+
+      - name: Install Lazarus 2.0.0
+        uses: gcarreno/setup-lazarus@v3
+        with:
+          lazarus-version: '2.0.0'
+
+      - name: Build 64-bit Release
+        run: |
+          lazbuild --build-mode="Release 64-Bit" "Cheat Engine/cheatengine.lpi"
+
+      - name: Upload Compiled EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: cheat-engine-7.0-x86_64
+          path: |
+            Cheat Engine/bin/*.exe
+            Cheat Engine/bin/*.dll
